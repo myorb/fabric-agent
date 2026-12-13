@@ -1,6 +1,6 @@
 {
   "name": "@myorb/fabric-agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AI-native SDK for fabric.js: a compact scene model, edit operations, LLM tool definitions and design linting, so agents can read and edit fabric canvases reliably.",
   "keywords": [
     "fabric",
