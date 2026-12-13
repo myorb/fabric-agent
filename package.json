@@ -41,8 +41,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prepublishOnly": "bun run typecheck && bun run test && bun run build",
-    "docs:dev": "bun run docs:reference && cp llms.txt docs/public/ && vitepress dev docs",
-    "docs:build": "bun run docs:reference && cp llms.txt docs/public/ && vitepress build docs",
+    "docs:dev": "bun run docs:reference && mkdir -p docs/public && cp llms.txt docs/public/ && vitepress dev docs",
+    "docs:build": "bun run docs:reference && mkdir -p docs/public && cp llms.txt docs/public/ && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:reference": "bun scripts/gen-reference.ts"
   },
