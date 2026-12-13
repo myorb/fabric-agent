@@ -1,0 +1,51 @@
+{
+  "name": "fabric-agent",
+  "version": "0.1.0",
+  "description": "AI-native SDK for fabric.js: a compact scene model, edit operations, LLM tool definitions and design linting, so agents can read and edit fabric canvases reliably.",
+  "keywords": ["fabric", "fabricjs", "canvas", "ai", "llm", "agent", "tools", "mcp", "design"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./canvas": {
+      "types": "./dist/canvas.d.ts",
+      "import": "./dist/canvas.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "llms.txt", "LICENSE"],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "peerDependencies": {
+    "fabric": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "fabric": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@types/node": "^26.6.12",
+    "fabric": "7.4.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
