@@ -2,6 +2,8 @@
 
 **An AI-native SDK for [fabric.js](https://fabricjs.com).** Lets LLM agents read and edit fabric canvases reliably, without writing fabric JSON.
 
+📖 **Documentation: [myorb.github.io/fabric-agent](https://myorb.github.io/fabric-agent/)**
+
 Models do a poor job on raw fabric JSON. A Textbox has 60+ keys, positions depend on `originX`/`originY`, scale and stroke width, paths carry hidden offsets, and nothing has a stable name the model can refer to. fabric-agent puts a small model between the two:
 
 | | fabric JSON | fabric-agent |
@@ -14,13 +16,13 @@ Models do a poor job on raw fabric JSON. A Textbox has 60+ keys, positions depen
 | Feedback | none | layout and contrast checks after every edit |
 
 ```
-npm install fabric-agent zod        # fabric is an optional peer dependency
+npm install @myorb/fabric-agent zod        # fabric is an optional peer dependency
 ```
 
 ## Quick start: give an agent tools
 
 ```ts
-import { createDesign, createDesignTools } from "fabric-agent";
+import { createDesign, createDesignTools } from "@myorb/fabric-agent";
 
 const tools = createDesignTools({
   doc: createDesign(1080, 1080, "#0f172a"),
@@ -67,7 +69,7 @@ Common borrowed names (`fill` on text, `textAlign`, `angle`, `left`, `rx` and ot
 ## Edit a live canvas
 
 ```ts
-import { bindCanvas } from "fabric-agent/canvas";
+import { bindCanvas } from "@myorb/fabric-agent/canvas";
 
 const binding = bindCanvas(canvas, { width: 1080, height: 1080 });
 
@@ -84,7 +86,7 @@ Changes sync per object, by id: objects that didn't change stay on the canvas as
 ## Convert
 
 ```ts
-import { fromFabricJSON, toFabricJSON } from "fabric-agent";
+import { fromFabricJSON, toFabricJSON } from "@myorb/fabric-agent";
 
 const doc = fromFabricJSON(canvas.toJSON(), { width: 1080, height: 1080 });
 await canvas.loadFromJSON(toFabricJSON(doc));
@@ -108,7 +110,7 @@ Every element has an `id`, optional `name`, `rotation` (degrees about its center
 `add` · `update` · `remove` · `move` · `reorder` · `align` · `distribute` · `duplicate` · `set_artboard`
 
 ```ts
-import { applyOps } from "fabric-agent";
+import { applyOps } from "@myorb/fabric-agent";
 
 const result = applyOps(doc, [
   { op: "add", element: { id: "badge", kind: "star", x: 860, y: 60, width: 160, height: 160, fill: "#facc15" } },
@@ -121,14 +123,17 @@ if (!result.ok) console.log(result.errors); // [{ index, op, message }]; nothing
 
 ```ts
 import * as fabric from "fabric/node";
-import { renderToDataURL } from "fabric-agent/canvas";
+import { renderToDataURL } from "@myorb/fabric-agent/canvas";
 
 const png = await renderToDataURL(doc, { fabric, multiplier: 2 });
 ```
 
-## Example agent
+## Example agents
 
-[`examples/anthropic-agent.ts`](examples/anthropic-agent.ts): Claude designs a poster, checks it, renders it, fixes what it sees, and writes `poster.json` + `poster.png`.
+Each one designs a poster, checks it, renders it, fixes what it sees, and writes `poster.json` + `poster.png`:
+
+- [`examples/anthropic-agent.ts`](examples/anthropic-agent.ts): Claude, on the Anthropic Messages API
+- [`examples/openai-agent.ts`](examples/openai-agent.ts): the OpenAI Responses API (set `OPENAI_MODEL` to pick the model)
 
 ## For AI assistants
 

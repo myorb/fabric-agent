@@ -216,7 +216,8 @@ export const createDesignTools = (options: DesignToolsOptions) => {
     nextId: (kind: string) => nextId(doc, kind),
 
     /** For the Anthropic Messages API `tools` parameter. */
-    anthropic: () => tools.map((t) => ({ name: t.name, description: t.description, input_schema: t.inputSchema })),
+    anthropic: () =>
+      tools.map((t) => ({ name: t.name, description: t.description, input_schema: t.inputSchema as { type: "object"; [key: string]: unknown } })),
     /** Turns a tool output into Anthropic `tool_result` content. */
     anthropicResult: (toolUseId: string, out: ToolOutput) => ({
       type: "tool_result" as const,
@@ -224,7 +225,7 @@ export const createDesignTools = (options: DesignToolsOptions) => {
       is_error: out.isError ?? false,
       content: [
         { type: "text" as const, text: out.text },
-        ...(out.image ? [{ type: "image" as const, source: { type: "base64" as const, media_type: out.image.mimeType, data: out.image.data } }] : []),
+        ...(out.image ? [{ type: "image" as const, source: { type: "base64" as const, media_type: out.image.mimeType as "image/png" | "image/jpeg" | "image/gif" | "image/webp", data: out.image.data } }] : []),
       ],
     }),
     /** For OpenAI Chat Completions `tools`. */

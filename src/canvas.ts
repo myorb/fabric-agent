@@ -12,7 +12,7 @@ import { elementToFabric, toFabricJSON, type Serialized, type ToFabricOptions } 
  * operations to it, and hand an agent tools that edit what the user sees. Changes are synced
  * per object by id, so untouched objects (and the user's selection of them) stay as they are.
  *
- * Import from "fabric-agent/canvas". Works with fabric 6 and 7.
+ * Import from "@myorb/fabric-agent/canvas". Works with fabric 6 and 7.
  */
 
 type Fabric = typeof fabricModule;

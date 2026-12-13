@@ -34,7 +34,7 @@ for (let turn = 0; turn < 20; turn++) {
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system: tools.systemPrompt,
-      tools: tools.anthropic() as Anthropic.Beta.BetaTool[],
+      tools: tools.anthropic(),
       messages,
     })
     .finalMessage();
@@ -57,7 +57,7 @@ for (let turn = 0; turn < 20; turn++) {
     if (block.type !== "tool_use") continue;
     console.log(`→ ${block.name}`);
     const out = await tools.execute(block.name, block.input);
-    results.push(tools.anthropicResult(block.id, out) as Anthropic.Beta.BetaToolResultBlockParam);
+    results.push(tools.anthropicResult(block.id, out));
   }
   messages.push({ role: "user", content: results });
 }

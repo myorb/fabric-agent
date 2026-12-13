@@ -1,8 +1,18 @@
 {
-  "name": "fabric-agent",
+  "name": "@myorb/fabric-agent",
   "version": "0.1.0",
   "description": "AI-native SDK for fabric.js: a compact scene model, edit operations, LLM tool definitions and design linting, so agents can read and edit fabric canvases reliably.",
-  "keywords": ["fabric", "fabricjs", "canvas", "ai", "llm", "agent", "tools", "mcp", "design"],
+  "keywords": [
+    "fabric",
+    "fabricjs",
+    "canvas",
+    "ai",
+    "llm",
+    "agent",
+    "tools",
+    "mcp",
+    "design"
+  ],
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -19,13 +29,22 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "llms.txt", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "llms.txt",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build",
+    "docs:dev": "bun run docs:reference && cp llms.txt docs/public/ && vitepress dev docs",
+    "docs:build": "bun run docs:reference && cp llms.txt docs/public/ && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:reference": "bun scripts/gen-reference.ts"
   },
   "dependencies": {
     "zod": "^4.1.0"
@@ -42,10 +61,23 @@
     "@anthropic-ai/sdk": "^1.20.0",
     "@types/node": "^26.6.12",
     "fabric": "7.4.0",
+    "openai": "^7.74.0",
     "typescript": "^5.9.0",
+    "vitepress": "1.6.4",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
     "node": ">=18"
+  },
+  "homepage": "https://myorb.github.io/fabric-agent/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myorb/fabric-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/myorb/fabric-agent/issues"
   }
 }

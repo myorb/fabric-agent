@@ -4,8 +4,8 @@
 
 ## Imports
 
-- `fabric-agent` (pure, no fabric import): createDesign, parseDesign, DesignDocSchema, NewElementSchema, toFabricJSON, fromFabricJSON, applyOps, applyOp, describeDesign, designForModel, lintDesign, formatIssues, createDesignTools, DESIGN_AGENT_PROMPT, toolJSONSchema, elementBounds
-- `fabric-agent/canvas` (needs fabric >= 6): bindCanvas, renderToDataURL, renderForTools, registerIdProperty
+- `@myorb/fabric-agent` (pure, no fabric import): createDesign, parseDesign, DesignDocSchema, NewElementSchema, toFabricJSON, fromFabricJSON, applyOps, applyOp, describeDesign, designForModel, lintDesign, formatIssues, createDesignTools, DESIGN_AGENT_PROMPT, toolJSONSchema, elementBounds
+- `@myorb/fabric-agent/canvas` (needs fabric >= 6): bindCanvas, renderToDataURL, renderForTools, registerIdProperty
 
 ## DesignDoc
 
