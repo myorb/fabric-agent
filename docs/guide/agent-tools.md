@@ -88,4 +88,19 @@ server.setRequestHandler(CallToolRequestSchema, async (req) =>
 );
 ```
 
+A complete, runnable stdio server is in [`examples/mcp-server.ts`](https://github.com/myorb/fabric-agent/blob/main/examples/mcp-server.ts). It opens a fabric canvas JSON file (or starts a blank design if the file doesn't exist) and saves every edit back to it, so Claude Desktop or Cursor can edit your own canvas file. Add it to `claude_desktop_config.json` or Cursor's `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "fabric-agent": {
+      "command": "bun",
+      "args": ["/absolute/path/to/examples/mcp-server.ts", "/absolute/path/to/design.json"]
+    }
+  }
+}
+```
+
+Optionally add `width` and `height` after the file path to set the artboard size.
+
 For a server that hosts many designs, create one tool set per request from the stored design and save it in `onChange`.
