@@ -134,6 +134,7 @@ Each one designs a poster, checks it, renders it, fixes what it sees, and writes
 
 - [`examples/anthropic-agent.ts`](examples/anthropic-agent.ts): Claude, on the Anthropic Messages API
 - [`examples/openai-agent.ts`](examples/openai-agent.ts): the OpenAI Responses API (set `OPENAI_MODEL` to pick the model)
+- [`examples/mcp-server.ts`](examples/mcp-server.ts): an MCP server (stdio) that lets Claude Desktop or Cursor edit a fabric JSON file
 
 ## For AI assistants
 
