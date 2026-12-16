@@ -94,7 +94,7 @@ await canvas.loadFromJSON(toFabricJSON(doc));
 
 - **Pure.** The core package doesn't import fabric, so it runs on servers, edge runtimes and workers.
 - **Placement is exact.** Tests check every element kind against real fabric 7 objects.
-- **Unknown objects are kept.** Groups, skewed objects and unknown classes become `raw` elements that keep the original fabric object. They can still be moved, faded, hidden or removed.
+- **Unknown objects are kept.** Groups, skewed objects and unknown classes become `raw` elements that keep the original fabric object. They can still be moved, faded, hidden or removed. See [known limitations](https://myorb.github.io/fabric-agent/guide/limitations).
 - **Artboard rects.** Editors that draw the page as a locked rect (`name: "clip"`) are detected, and the offset is restored when you convert back.
 - **Unmodelled properties are kept.** fabric properties the SDK doesn't model (text styles, filters, custom keys) are carried through a round trip.
 - **Output doesn't depend on fabric's origin defaults.** Every object is written with `originX: "left"`, `originY: "top"`.

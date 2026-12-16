@@ -35,7 +35,7 @@ Without it, ids are regenerated on every import. They stay stable as long as the
 
 **Custom properties.** Keys your editor adds (text effects, layer metadata, `linkData`) end up in `fabricProps` and are written back unchanged. The model doesn't see them. To let the model change one, map it to a real field in your own wrapper, or update it in `onChange`.
 
-**Custom classes and groups.** These become `raw` elements. The model can move, fade, hide or remove them, and they're written back verbatim otherwise.
+**Custom classes and groups.** These become `raw` elements. The model can move, fade, hide or remove them, and they're written back verbatim otherwise. See [Known limitations](/guide/limitations) for the full list.
 
 **Fonts.** The model can set any `fontFamily`. Give it your font list in the prompt, such as "Use only: Inter, Montserrat, Playfair Display", and load web fonts before rendering.
 

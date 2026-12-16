@@ -36,6 +36,7 @@ export default defineConfig({
             { text: "Design checks", link: "/guide/checks" },
             { text: "Rendering", link: "/guide/rendering" },
             { text: "Existing editors", link: "/guide/existing-editors" },
+            { text: "Known limitations", link: "/guide/limitations" },
           ],
         },
       ],
