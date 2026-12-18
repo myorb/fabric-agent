@@ -51,6 +51,8 @@ elementFromFabric(object, id): Element
 | `Image` | `image` with an explicit `crop`; a rect `clipPath` becomes `cornerRadius` |
 | `Group`, `Polyline`, skewed objects, other classes | `raw` |
 
+Every case that becomes `raw` is listed in [Known limitations](/guide/limitations#what-becomes-a-raw-element).
+
 Options:
 
 | Option | Default | Meaning |
